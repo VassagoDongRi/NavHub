@@ -114,8 +114,13 @@
     tabs.classList.toggle('is-collapsed', collapsed);
 
     toggle.setAttribute('aria-expanded', String(expanded));
-    labelEl.textContent = expanded ? CONFIG.expandedHint : CONFIG.collapsedHint;
-    countEl.textContent = expanded ? '' : '+' + overflow.length;
+
+    // 内容没变就不写 DOM：否则 MutationObserver 会被自己触发，每帧空跑一遍 layout
+    var nextLabel = expanded ? CONFIG.expandedHint : CONFIG.collapsedHint;
+    if (labelEl.textContent !== nextLabel) labelEl.textContent = nextLabel;
+
+    var nextCount = expanded ? '' : '+' + overflow.length;
+    if (countEl.textContent !== nextCount) countEl.textContent = nextCount;
   }
 
   /* ---------- 初始化 ---------- */

@@ -506,7 +506,8 @@ export function setupSidebarLinks() {
 
                 window.scrollTo({
                     top: offsetPosition,
-                    behavior: "smooth"
+                    // 不用 smooth：平滑动画会和滚轮互相抢，滚动时页面来回抽搐
+                    behavior: "auto"
                 });
 
                 if (window.innerWidth <= 768) {
